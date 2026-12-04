@@ -14,6 +14,8 @@ print("Age: " + str(age))
 print(f"{name} is {age} years old and {height} feet tall")
 
 # Converting types
-text_number = "Forty_One"
-print(int(text_number) + 1)
+
 print(float("3.6") * 3)
+# text_number = "Forty_One"
+# print(int(text_number) + 1)
+
