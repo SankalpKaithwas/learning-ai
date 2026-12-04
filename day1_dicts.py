@@ -1,0 +1,19 @@
+person = {"name": "Emma", "age": 30, "skills": ["Java, Spring Boot, Cucumber BDD"]}
+
+print(person["name"])
+print(person["age"])
+print(person.get("skills"))
+
+person["age"] = 29
+person["city"] = "New York"
+print(person)
+
+print("name" in person) # returns True as name key is present in person dict
+
+print(len(person)) # prints the number of keys in dict i.e. counts the pairs
+print(person.keys())
+print(person.values())
+
+print(person.get("email")) #returns the value if present otherwise None(default). None is Pythons null
+print(person["email"])
+print(person.get("email", "Not Provided")) #returns the value if present otherwise the "Not Provided"
