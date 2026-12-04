@@ -16,4 +16,3 @@ print("apple" in fruits) # returns true or false
 
 if "grape" in fruits:
     fruits.remove("grape") # not removed as condition is false
-

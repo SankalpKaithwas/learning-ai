@@ -15,5 +15,9 @@ print(person.keys())
 print(person.values())
 
 print(person.get("email")) #returns the value if present otherwise None(default). None is Pythons null
-print(person["email"])
+print(person["email"]) # returns KeyError: 'email'
 print(person.get("email", "Not Provided")) #returns the value if present otherwise the "Not Provided"
+
+
+# to create an empty dict -
+my_dict = {}
