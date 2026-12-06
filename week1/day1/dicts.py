@@ -24,3 +24,13 @@ my_dict = {}
 numbers = {"one": 1, "three": 3, "five": 5, "Seven": 7, "nine": 9}
 one = numbers.get("two", 2)
 print(one)
+
+# # looping
+# for number in numbers:
+#     print({f"{number}:{numbers[number]}"})
+# # OR -
+# for number in numbers:
+#     print({f"{number}:{numbers.get(number)}"})
+# BEST -
+for key, value in numbers.items():
+    print(f"{key}:{value}")

@@ -12,6 +12,7 @@ for index, fruit in enumerate(fruits):
     print(index, fruit)
 # enumerate(fruits) gives you the index and the item together
 
+# looping on dicts -
 person = {"name": "Blake", "age": 76}
 for key, value in person.items():
     print(key, value)
@@ -25,6 +26,7 @@ for key in person.items():
 for per in person:
     print(per) # just prints keys
 
+# looping using range() -
 for number in range(1, 6): # starts at 1st index till 5th "index" i.e. 5. 6th is excluded
     if number % 2 == 0:
         print(number, "is Even")

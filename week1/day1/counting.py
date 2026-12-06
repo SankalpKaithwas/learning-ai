@@ -10,7 +10,7 @@ print(counts)
 long_counts = [word for word in words if len(word) > 3]
 print(long_counts)
 print(f"Number of Words longer than 3 letters: {len(long_counts)}")
-
+# Or better below -
 long_count = {}
 for word in words:
     if len(word) > 3:
