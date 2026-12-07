@@ -37,9 +37,10 @@
   - `__name__` is a special variable. Python sets its value to "`__main__`" on program execution. When another file imports it, `__name__` becomes that module's name ("product_utils")
   - Every test should start with "test_" (e.g. test_test_name), otherwise it will be defined as a normal function.
   - requirements.txt file list all the dependency that pip (dependency manager) pinned in that file. All the dependency with exact version are present in requirements.txt file. But uninstalling httpx left its five dependencies behind.
-  - `__init__.py` marks the folder as a package, and it runs when the package is first imported. `__init__.py` runs once per program run, the first time anything from the package is imported.
-  - @dataclass sits above the class and is called a decorator. It writes boilerplate for you: `__init__`, a readable `__str__/__repr__`, and `__eq__`.
+  - `__init__.py` marks the folder as a package, and it runs when the package is first imported. `__init__.py` runs once per program run, the first time anything from the package is imported. `__init__.py` is the constructor just like java's constructor.
+  - @dataclass sits above the class and is called a decorator. It writes boilerplate for you: `__init__`, a readable `__str__/__repr__`, and `__eq__`. It is like a java record.
    - JSON doesn't support set as a type. So convert set to list first - sorted(set) or list(set).
+   - pytest.raises, is used to assert a exception just like java's assertThrows if the code inside raises that exception, and fails if it doesn't.
 
 - **Next:** Day 3: Pydantic and HTTP clients,Pydantic models with validation (types, required fields, constraints, nested
 models),Parse and validate JSON, Use httpx or requests to call a public API and validate the response with a Pydantic model.

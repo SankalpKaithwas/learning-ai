@@ -32,7 +32,7 @@ def test_find_biggest_empty_raises():
 # Each test is one scenario with a name that says what it checks, such as test_find_biggest_negative.
 
 # with pytest.raises(IndexError): passes if the code inside raises that exception, and fails if it doesn't. 
-  It's JUnit's assertThrows. The empty list case works because numbers[0] on [] raises IndexError.
+  It's Java's JUnit's assertThrows equivalent. The empty list case works because numbers[0] on [] raises IndexError.
 """
 
 
