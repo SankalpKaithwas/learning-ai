@@ -8,7 +8,7 @@ print(fmt(950.456))
 
 
 """
-# import product_utils loads the whole module. You then use its contents through the
+# import product_utils loads the whole module(file). You then use its contents through the
  module name: product_utils.format_price(...).
  Java: import com.shop.ProductUtils; then ProductUtils.formatPrice(...).
  
