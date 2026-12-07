@@ -41,4 +41,4 @@ print(laptop.stock)
 bag = Product("Laptop", 1000)
 print(bag == laptop)
 
-print("product_utils loaded, __name__ is", __name__) # this IS THE syntax
+print("product_utils loaded, __name__ is", __name__) # this IS THE syntax - __name__ is inbuilt method that python names to __main__ unless its being called by another module.
