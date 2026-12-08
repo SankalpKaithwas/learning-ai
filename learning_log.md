@@ -44,3 +44,44 @@
 
 - **Next:** Day 3: Pydantic and HTTP clients,Pydantic models with validation (types, required fields, constraints, nested
 models),Parse and validate JSON, Use httpx or requests to call a public API and validate the response with a Pydantic model.
+
+## Week 1, Day 3: Pydantic and HTTP clients, Pydantic models with validation (types, required fields, constraints, nested models), Parse and validate JSON, Use httpx or requests to call a public API and validate the response with a Pydantic model.
+
+- **Built:** 
+   - Product class field validation using Pydantic
+   - Defined a set of rules for Product field values.
+   - Added custom exception to be thrown in case of field values are not as expected.
+   - Used ConfigDict to make Field validation more specific and restrictive.
+   - Build a nested model: for Product to have Category(nested model) as a type
+   - Used httpx to call endpoint to receive and validate JSON against a model/Class/type.
+
+- **Broke:** 
+  - I ran The pip freeze | Out-File ... requirements.txt command in the day2 folder due to which the parent/root directory didn't have the requirements.txt file.
+
+- **learn:**
+  - Always run the "pip freeze | Out-File ... requirements.txt command" inside the project root folder
+  - from pydantic import BaseModel is same as java class Product extends BaseModel while using Pydantic for validating fields.
+  - pydantic gives all the errors togather, not just one.
+  - Coercion: Coercion is automatic casting of data if the data is correct i.e. can be parsed. Ex: a value of type float "212.5" can be converted into a float but a value of "add" will get reject rejected. Also, Coercion checks the data value when the object is created, unlike the dataclass.
+  - Pydantic applies constraints to model fields using the Field() function. The Field() function is the standard approach for defining constraints like range limits, string lengths, and regex patterns directly within a Pydantic BaseModel.
+  - __main__ is the module(.py file) name. 
+  - Nested models: How a model/class can be nested into another model/class.
+  - How to define a json string using triple quotes ("""). Json parsing using Pydantics model_validate_json() and model_validate() method.
+  - By default unknown fields are ignored by Pydantic unless we use ConfigDict(extra="forbid" or "ignore" (the default) and "allow" (keep them as extra attributes)) inside the model. This way we can make our model strict for the types and number of attributes to be supported.
+  - How to make a field optional by using None = None after the field declaration with 'Or' operator(|). And the difference between Nullable(None) and "can be None". 
+  - If a field is not declared optional or having some default value then we will get "Field required" error.
+  - A chart to summarize how to declare optional fields (Nullable versus optional)-
+   
+    |Declaration	|Must be provided?	|Can be None?|
+    |---|---|---|
+    |x: float|	yes|	no|
+    |x: float `'Or operator'` None| 	yes |	yes|
+    |x: float = 0|	no (default is 0)|	no|
+    |x: float `'Or operator'` None = None	|   no (default is None)	|   yes|
+
+  - httpx: To call an endpoint using httpx.get(url, timeout) method which returns a response object. that response object has status codes and the actual data being asked for. So this response can be parsed into a python object and then can be validated against a model using model_validate(response.json())
+  - using different status check methods on response object we can validate data before any ValidationError occurs.(Tip:  Always check the status code first, then validate the body. )
+  - When handling exceptions make sure child exceptions are declared before parent exception for the right exception to be caught. Unlike Java there are no errors show in IDE if the Parent exception sits above child exception. So order of catching exception matter if we want to catch right exceptions.
+
+- **Next:** Day 4: FastAPI basics,Routes, path and query parameters, request bodies, response models, status codes, uvicorn, automatic Swagger docs.
+Build CRUD endpoints for a simple Product resource (in-memory storage)
