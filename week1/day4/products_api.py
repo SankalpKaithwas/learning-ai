@@ -1,5 +1,5 @@
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 app = FastAPI()
 
@@ -32,6 +32,7 @@ next_id = 1
 # The : dict[int, Product] hint says what's inside.
 # next_id = 1 is a counter for new ids.
 # the data lives in a Python dict inside the running process, so any restart wipes it.
+# It's roughly like using a static field in Java, but you have to say so explicitly.
 
 @app.post("/products", response_model=Product, status_code=201)
 def create_product(product: ProductIn):
@@ -78,9 +79,25 @@ class ProductUpdate(BaseModel):
     price: float | None = Field(default=None, gt=0)
     stock: int | None = Field(default=0, ge=0)
 
+    @field_validator("name", "price", "stock", mode="before")
+    @classmethod
+    def no_explicit_null(cls, value):
+        if value is None:
+            raise ValueError("This field cannot be null, leave it out instead")
+        return value
 
 # ProductUpdate is a third model, the request model for a partial update. Every field is type | None = None, so
 # the client can leave any of them out. The constraints still apply to whatever is sent.
+# @field_validator("name", "price", "stock", mode="before") registers one check for all three fields.
+# mode="before" means it runs on the raw input, before Pydantic's own type checks.
+# @classmethod makes it a method that receives the class (cls) instead of an object (self).
+# Pydantic requires this form for validators. It's like a static method in Java.
+# def no_explicit_null(cls, value): receives each field's incoming value.
+# if value is None: raise ValueError(...) rejects an explicit null.
+# Pydantic turns this ValueError into a validation error, and FastAPI shows it as a 422.
+# return value passes the value on, unchanged. A validator must return the value, or the field becomes None.
+# By default, Pydantic doesn't run validators on default values. It only validates what the client
+# actually sent, so omitting price skips the check.
 
 
 @app.patch("/products/{product_id}", response_model=Product)
