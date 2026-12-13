@@ -28,7 +28,7 @@ IMPORTANT:
 # Calling an async def function doesn't run its body. It returns a coroutine object, a paused job that hasn't started.
 # Without await (fetch("A", 2)), nothing ever starts it, so the body for A never ran. Look at your output: A: start never printed, and
  the whole function took about 4 seconds instead of 6, because task A was skipped entirely.
-# await is what actually runs the coroutine and waits for its result.
+# await is what actually runs the coroutine and waits for its result. When we used gather, it started the coroutines for us.
 """
 
 
@@ -62,6 +62,9 @@ asyncio.run(run_together())
 
 
 """
+# When your code calls httpx.get(...), the whole program waits for the response, doing nothing.
+ Async lets one thread switch to other work during that wait. Python does this with an event loop, which
+ runs tasks and switches between them whenever one is waiting.
 # Async is still one thread. Tasks take turns, switching only at await points. That's why it helps when code
 is waiting (network, disk, a database) and does nothing for heavy calculation,
 which keeps the thread busy the whole time. 

@@ -28,4 +28,9 @@ print(total)
 # {elapsed:.3f} formats a number to 3 decimal places inside an f-string.
 # 1_000_000 is just one million. Underscores in numbers are for readability and Python ignores them.
 
+"""
+refer day5/async_http
 
+Also finally blocks executes first without printing anything to console then last call to with happens and
+ then we get the finally blocks output in the console. 
+"""
