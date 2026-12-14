@@ -58,7 +58,7 @@ models),Parse and validate JSON, Use httpx or requests to call a public API and 
 - **Broke:** 
   - I ran The pip freeze | Out-File ... requirements.txt command in the day2 folder due to which the parent/root directory didn't have the requirements.txt file.
 
-- **learn:**
+- **learned:**
   - Always run the "pip freeze | Out-File ... requirements.txt command" inside the project root folder
   - from pydantic import BaseModel is same as java class Product extends BaseModel while using Pydantic for validating fields.
   - pydantic gives all the errors togather, not just one.
@@ -97,7 +97,7 @@ Build CRUD endpoints for a simple Product resource (in-memory storage)
 - **Broke:** 
   - When providing the price or any other field with a null value in request the null value doesn't get rejected and that specific field value updates to null(None), which is a wrong behavior as price cannot be null.
 
-- **learn:**
+- **learned:**
   - Uvicorn: FastAPI is Python's framework for building REST APIs, and it's built on the Pydantic models using @app.get annotation/decorator on method to map endpoints.
   - Run the app using Uvicorn app_name(module):app --reload inside the app.py module. Use http://127.0.0.1:8000 to call different endpoints.
   - Use http://127.0.0.1:8000/docs to access FastAPI Swagger UI.(Automatically created by FastAPI using Type Hints and Pydantic Models as Spring-doc does from annotations) And raw schema can be accessed at http://127.0.0.1:8000/openapi.json.
@@ -116,3 +116,28 @@ Understand async/await, the event loop, and when async helps (I/O waiting, not C
 work).
 Use asyncio.gather and an async httpx client to make several calls concurrently.
 Convert two of your FastAPI endpoints to async and measure the difference.
+
+## Week 1, Day 5: Async Python.
+- **Built:** 
+   - coroutines using async( a single thread)
+   - using asyncio for multiple request
+   - using asyncio for concurrency
+
+- **Broke:**
+  - TypeError from using a list as a key because list is mutable and mutable's are not hashable.
+
+- **learned:**
+  - Async is still one thread. Tasks take turns, switching only at await points. That's why it helps when code is waiting (network, disk, a database) and does nothing for heavy calculation, which keeps the thread busy the whole time. 
+  - This helps in concurrency.
+  - Async is one thread and every Task take turns, switching only at await points.
+  - "async helps with I/O waiting, not CPU work" - While one request waits for the network or database, the event loop uses that time to run other tasks.
+  - `async/await` and asyncio.gather()
+  - Use async def when the body awaits async libraries (httpx.AsyncClient, async database drivers). Use plain def when it calls blocking code (requests, a regular database driver, heavy file work). And never put blocking calls inside async def.
+  - In java we use CompletableFuture.allOf(...) fo asynchronization.
+  - how hashing works and why mutable keys are not hashable.
+
+ - **Next:** 
+Day 6: Mini project
+Rebuild a slimmed-down version of your Spring Boot product API in FastAPI with SQLite.
+Add input validation, error handling, and at least 10 pytest tests.
+Write a README and push to GitHub.
