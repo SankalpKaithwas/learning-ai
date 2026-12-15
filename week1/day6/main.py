@@ -1,5 +1,5 @@
 from typing import Annotated
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, HTTPException
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -52,3 +52,30 @@ def list_products(session: SessionDep):
 The endpoints use plain def because this database code is blocking.
 """
 
+def get_product_or_404(product_id: int, session: Session) -> Product:
+    product = session.get(Product, product_id)
+    if product is None:
+        raise HTTPException(status_code=404, detail="Product not found")
+    return product
+# session.get(Product, product_id) looks up by primary key, like entityManager.find. It
+# returns None if there's no row.
+# raise HTTPException stops the request and sends the 404, like throwing your own not-found exception.
+
+
+@app.get("/products/{product_id}", response_model=ProductOut)
+def get_product(product_id: int, session: SessionDep):
+    return get_product_or_404(product_id, session)
+## {product_id} in the path is like @PathVariable.
+
+@app.delete("/products/{product_id}", status_code=204)
+def delete_product(product_id: int, session: SessionDep):
+    product = get_product_or_404(product_id, session)
+    session.delete(product)
+    session.commit()
+
+# @app.delete is your @DeleteMapping.
+# status_code=204 means success with no response body.
+# get_product_or_404 reuses your helper, so a missing id returns 404 without any extra code.
+# session.delete(product) marks the object for removal, like entityManager.remove.
+# session.commit() sends the DELETE and commits it.
+# There's no return, because a 204 has no body.
