@@ -12,7 +12,7 @@ class Product(Base):
     __tablename__ = "products"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    name: Mapped[str] = mapped_column(String(255), unique=True)
+    name: Mapped[str] = mapped_column(String(255, collation="NOCASE"), unique=True)
     price: Mapped[Decimal] = mapped_column(Numeric(10, 2))
 
 # class Product(Base) is your @Entity, and __tablename__ is your @Table(name=...).
@@ -20,7 +20,10 @@ class Product(Base):
 # Mapped[int] declares the Python type, and mapped_column(...) configures the column.
 # primary_key=True is @Id. SQLite generates the integer for you.
 # Mapped[str] without "| None" makes the column NOT NULL.
-
+# collation sets how the database compares text.
+# NOCASE is SQLite's case-insensitive comparison, and the unique constraint follows it. It
+# only handles English letters (A–Z).
+# Your stored names keep their original casing.
 
 Base.metadata.create_all(engine)
 

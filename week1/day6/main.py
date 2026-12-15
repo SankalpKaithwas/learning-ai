@@ -1,13 +1,25 @@
 from typing import Annotated
 from fastapi import Depends, FastAPI
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
+from fastapi import Request
+from fastapi.responses import JSONResponse
 from database import engine
 from models import Product
 from schemas import ProductCreate, ProductOut
 
 app = FastAPI()
 
+@app.exception_handler(IntegrityError)
+def handle_integrity_error(request: Request, exc: IntegrityError):
+    return JSONResponse(status_code=409, content={"detail": "Product name already exists"})
+# @app.exception_handler(IntegrityError) is your @ExceptionHandler inside
+# @ControllerAdvice. It covers every endpoint.
+# request and exc are passed in by FastAPI, even though we don't use them here.
+# JSONResponse is like ResponseEntity: you set the status and body.
+# The fixed message avoids leaking SQL to the client. It's accurate for now because
+# a duplicate name is the only constraint a valid request can break.
 
 def get_session():
     with Session(engine) as session:
@@ -40,15 +52,3 @@ def list_products(session: SessionDep):
 The endpoints use plain def because this database code is blocking.
 """
 
-# .get will give output as -
-"""
-{
-"name": "Mouse",
-"price": "19.49",
-"id": 2
-}
-"""
-# Price as a string is deliberate. JSON has no Decimal type, and many clients
-# read JSON numbers as floating point, which can lose precision.
-# So Pydantic sends Decimal as a string. It's still a Decimal inside your code.
-# Jackson differs: it writes BigDecimal as a number by default.
