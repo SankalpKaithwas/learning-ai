@@ -7,7 +7,7 @@ from fastapi import Request
 from fastapi.responses import JSONResponse
 from database import engine
 from models import Product
-from schemas import ProductCreate, ProductOut
+from schemas import ProductCreate, ProductOut, ProductUpdate
 
 app = FastAPI()
 
@@ -79,3 +79,15 @@ def delete_product(product_id: int, session: SessionDep):
 # session.delete(product) marks the object for removal, like entityManager.remove.
 # session.commit() sends the DELETE and commits it.
 # There's no return, because a 204 has no body.
+
+@app.patch("/products/{product_id}", response_model=ProductOut)
+def update_product(product_id: int, data: ProductUpdate, session: SessionDep):
+    product = get_product_or_404(product_id, session)
+    for field, value in data.model_dump(exclude_unset=True).items():
+        setattr(product, field, value)
+    session.commit()
+    return product
+# exclude_unset=True keeps only the fields the client actually sent.
+# setattr(product, field, value) sets the attribute by name. With field as "price", it's
+# product.price = value.
+# commit() writes only the changed columns.
