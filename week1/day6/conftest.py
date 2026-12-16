@@ -29,10 +29,10 @@ def client():
 # conftest.py is where pytest looks for shared setup, so every test file can use it automatically.
 # @pytest.fixture marks setup code. A test receives its result just by naming it as
 # a parameter. It's like @BeforeEach that also hands the test an object.
-# "sqlite://" with no filename is an in-memory database. It's thrown away when
+# "sqlite://" with no filename is an "in-memory database". It's thrown away when
 # the test ends, so your real products.db isn't touched.
 # StaticPool and check_same_thread=False keep one shared connection. The test client runs the
-# app in a different thread, and an in-memory database exists only on one connection.
+# app in a different thread, and an "in-memory database" exists only on one connection.
 # The client fixture runs again for every test, so each test gets a brand-new empty database.
 # create_all builds the tables in that fresh database.
 # dependency_overrides tells FastAPI to use the test session instead of the real one. It's

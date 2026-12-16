@@ -76,7 +76,7 @@ def test_patch_null_name_returns_422(client):
     created = create(client).json()
     response = client.patch(f"/products/{created['id']}", json={"name": None})
     assert response.status_code == 422
-# # json={"name": None} is sent as a JSON null, which your validator rejects.
+# json={"name": None} is sent as a JSON null, which your validator rejects.
 
 def test_create_with_invalid_price_returns_422(client):
     response = create(client, price="0")
