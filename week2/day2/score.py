@@ -2,7 +2,8 @@ from llm import  ask_local
 from prompts import PROMPTS
 from tickets import TICKETS, EXPECTED
 
-VARIANT = "v2"
+VARIANT = "v3"
+MODEL = "gemma3:1b"
 
 def parse_answer(answer: str) -> dict:
     result = {}
@@ -21,7 +22,7 @@ correct_category = 0
 correct_priority = 0
 
 for ticket, expected in zip(TICKETS, EXPECTED):
-    answer = ask_local(PROMPTS[VARIANT].format(ticket=ticket))
+    answer = ask_local(PROMPTS[VARIANT].format(ticket=ticket), model=MODEL)
     parsed = parse_answer(answer)
     category_ok = parsed.get("category") == expected["category"]
     priority_ok = parsed.get("priority") == expected["priority"]
