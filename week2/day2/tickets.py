@@ -7,6 +7,14 @@ TICKETS = [
     "I can't log in and I also think I was charged for a plan I cancelled last month!!",
 ]
 
+EXPECTED = [
+    {"category": "billing", "priority": "high"},
+    {"category": "technical", "priority": "high"},
+    {"category": "account", "priority": "medium"},
+    {"category": "feature_request", "priority": "low"},
+    {"category": "billing", "priority": "high"},
+]
+
 
 # TICKETS is a list of five test inputs. Ticket 5 is deliberately ambiguous, with two problems in one message.
 

@@ -1,0 +1,41 @@
+from llm import  ask_local
+from prompts import PROMPTS
+from tickets import TICKETS, EXPECTED
+
+VARIANT = "v2"
+
+def parse_answer(answer: str) -> dict:
+    result = {}
+    for line in answer.splitlines():
+        if ":" in line:
+            key, value = line.split(":", 1)
+            result[key.strip().lower()] = value.strip().lower()
+    return result
+
+# parse_answer turns the model's text into a dict, so code can read the fields.
+# answer.splitlines() breaks the text into lines.
+# line.split(":", 1) splits at the first colon only, so a summary containing a colon stays in one piece.
+# .strip().lower() removes spaces and capitals, so Billing and billing match.
+
+correct_category = 0
+correct_priority = 0
+
+for ticket, expected in zip(TICKETS, EXPECTED):
+    answer = ask_local(PROMPTS[VARIANT].format(ticket=ticket))
+    parsed = parse_answer(answer)
+    category_ok = parsed.get("category") == expected["category"]
+    priority_ok = parsed.get("priority") == expected["priority"]
+    correct_category += category_ok
+    correct_priority += priority_ok
+    print(ticket[:40], "| category:", category_ok, "| priority:", priority_ok)
+
+print(f"correct category: {correct_category}, correct priority: {correct_priority} out of {len(TICKETS)}")
+
+"""
+# zip(TICKETS, EXPECTED) walks both lists together, ticket by ticket. Java has no direct equivalent, so you'd loop by index.
+# parsed.get("category") returns None instead of failing if the model didn't produce that line.
+# correct_category += category_ok adds True as 1 and False as 0. In Python bool counts as an integer, which
+# Java doesn't allow.
+# ticket[:40] is a slice that prints just the start of the ticket upto 39 index.
+"""
+
