@@ -4,9 +4,9 @@ from llm import ask_local
 from prompts import PROMPTS
 from tickets import TICKETS
 
-
+VARIANT = "v2"
 for ticket in TICKETS:
-    prompt = PROMPTS["v1"].format(ticket=ticket)
+    prompt = PROMPTS[VARIANT].format(ticket=ticket)
     start = time.perf_counter()
     answer = ask_local(prompt)
     elapsed = time.perf_counter() - start
@@ -19,3 +19,4 @@ for ticket in TICKETS:
 # PROMPTS["v1"].format(ticket=ticket) fills the placeholder, like String.format in Java.
 # "-" * 40 repeats the dash 40 times for a separator line.
 # The script sends one request per ticket, so five calls in total.
+# VARIANT = "v2" selects which prompt to run, so one script tests all versions.
