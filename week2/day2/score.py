@@ -3,7 +3,7 @@ from prompts import PROMPTS
 from tickets import TICKETS, EXPECTED
 
 VARIANT = "v3"
-MODEL = "gemma3:1b"
+MODEL = "gemma3:4b"
 
 def parse_answer(answer: str) -> dict:
     result = {}
@@ -21,6 +21,8 @@ def parse_answer(answer: str) -> dict:
 correct_category = 0
 correct_priority = 0
 
+print("Model:", MODEL, "| Variant:", VARIANT)
+
 for ticket, expected in zip(TICKETS, EXPECTED):
     answer = ask_local(PROMPTS[VARIANT].format(ticket=ticket), model=MODEL)
     parsed = parse_answer(answer)
@@ -29,6 +31,9 @@ for ticket, expected in zip(TICKETS, EXPECTED):
     correct_category += category_ok
     correct_priority += priority_ok
     print(ticket[:40], "| category:", category_ok, "| priority:", priority_ok)
+    if not (category_ok and priority_ok):
+        print("   expected:", expected)
+        print("   got:     ", parsed)
 
 print(f"correct category: {correct_category}, correct priority: {correct_priority} out of {len(TICKETS)}")
 
