@@ -1,8 +1,8 @@
 from llm import  ask_local
 from prompts import PROMPTS
-from tickets import TICKETS, EXPECTED
+from tickets import TICKETS, EXPECTED, HOLDOUT_TICKETS, HOLDOUT_EXPECTED
 
-VARIANT = "v3"
+VARIANT = "v6"
 MODEL = "gemma3:4b"
 
 def parse_answer(answer: str) -> dict:
@@ -21,9 +21,13 @@ def parse_answer(answer: str) -> dict:
 correct_category = 0
 correct_priority = 0
 
-print("Model:", MODEL, "| Variant:", VARIANT)
+USE_HOLDOUT = False
 
-for ticket, expected in zip(TICKETS, EXPECTED):
+print("Model:", MODEL, "| Variant:", VARIANT)
+tickets = HOLDOUT_TICKETS if USE_HOLDOUT else TICKETS
+expected_answers = HOLDOUT_EXPECTED if USE_HOLDOUT else EXPECTED
+
+for ticket, expected in zip(tickets, expected_answers):
     answer = ask_local(PROMPTS[VARIANT].format(ticket=ticket), model=MODEL)
     parsed = parse_answer(answer)
     category_ok = parsed.get("category") == expected["category"]
@@ -35,7 +39,7 @@ for ticket, expected in zip(TICKETS, EXPECTED):
         print("   expected:", expected)
         print("   got:     ", parsed)
 
-print(f"correct category: {correct_category}, correct priority: {correct_priority} out of {len(TICKETS)}")
+print(f"correct category: {correct_category}, correct priority: {correct_priority}, out of {len(TICKETS)}")
 
 """
 # zip(TICKETS, EXPECTED) walks both lists together, ticket by ticket. Java has no direct equivalent, so you'd loop by index.

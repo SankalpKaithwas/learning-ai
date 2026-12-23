@@ -18,3 +18,18 @@ EXPECTED = [
 
 # TICKETS is a list of five test inputs. Ticket 5 is deliberately ambiguous, with two problems in one message.
 
+HOLDOUT_TICKETS = [
+    "How can I change my subscription type to a subscription that charges lower amount",
+    "I am not able to move my account to another branch. I keep getting logged out.",
+    "My Subscription ended last year. I cant find any option to renew subscription in profile page.",
+    "It would be great if you can add due date in Invoice for items that can be returned if damaged or not working.",
+    "I am not able to find the subscription type I enrolled in previously for the same amount.",
+]
+
+HOLDOUT_EXPECTED = [
+    {"category": "billing", "priority": "high"},
+    {"category": "account", "priority": "high"},
+    {"category": "account", "priority": "high"},
+    {"category": "feature_request", "priority": "low"},
+    {"category": "billing", "priority": "high"},
+]
