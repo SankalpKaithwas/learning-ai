@@ -20,3 +20,24 @@
   - To use the correct AI model use client.models.list() instead of copying model names from docs. Use-full when you are not sure which model can be used with your account or region and to avoid typos.
 - **Next:** Day 2 - Prompt engineering, roles, delimiters, versioned templates,
 Test using 3 prompt variants and record which works best.
+
+## Week 2, Day 2: Prompt engineering, roles, delimiters, versioned templates, Test using 3 prompt variants and record which works best
+
+- **Built:**
+  - User generated Tickets/queries - TICKETS, HOLDOUT_TICKETS, FRESH_TICKETS
+  - Prompts to identify the type and priority of tickets/queries.
+  - Score scripts to read tickets and generate score based on prompts versions.
+
+- **Broke:**
+  - Changing one rule for priority or for category changes the category or priority score - 
+    - After adding "renewal of service" to the account category, results in ticket 3's priority changed and changed ticket 5's category, changing the score. The reason is that - a small model reads the whole prompt together, because small models struggles with reasoning when multiple lines of prompts are involved. So small models try to join information together and So one line of prompt can affect other fields.
+
+- **Learned:**
+  - While making changes to the prompt versions, always make one change at a time and keep testing each change against the rule and definition defined for the model.
+  - Just like Java and Functional tests how you write one line of code/Test and checks whether it is breaking other codes/Tests logic or not.
+  - Change prompt variants by adding variations of new versions, don't modify existing prompt versions. This way it will be easy to compare output/score. And change one thing at a time and test, then something else and test. Not everything at once.
+  - If changing models, Test all prompt variation on that single model. Do Not mix models by running one prompt variation with one model and second prompt variation with another model.
+  
+- **Score:**
+  - `V4b` Scored Highest: 11/16 in Category test and 14/16 in Priority Test and achieved top score only by a margin of 1 point for category test using V6 (10/16) and by 2 points for priority test using V4 (12/16).
+- **Next:** Day3 - Structured output - Ask the model for JSON that matches a Pydantic schema, Validate the response, and retry with the error message when validation fails. Practice on three tasks: classification, field extraction, and summarization with a fixed format. Test V4b Using Gemini API Key to test the score.
