@@ -1,6 +1,6 @@
 from llm import  ask_local
 from prompts import PROMPTS
-from tickets import TICKETS, EXPECTED, HOLDOUT_TICKETS, HOLDOUT_EXPECTED
+from tickets import TICKETS, EXPECTED, HOLDOUT_TICKETS, HOLDOUT_EXPECTED, FRESH_TICKETS, FRESH_EXPECTED
 
 VARIANT = "v6"
 MODEL = "gemma3:4b"
@@ -21,11 +21,15 @@ def parse_answer(answer: str) -> dict:
 correct_category = 0
 correct_priority = 0
 
-USE_HOLDOUT = False
+DATASET = "fresh"  # "original", "holdout" or "fresh"
 
-print("Model:", MODEL, "| Variant:", VARIANT)
-tickets = HOLDOUT_TICKETS if USE_HOLDOUT else TICKETS
-expected_answers = HOLDOUT_EXPECTED if USE_HOLDOUT else EXPECTED
+SETS = {
+    "original": (TICKETS, EXPECTED),
+    "holdout": (HOLDOUT_TICKETS, HOLDOUT_EXPECTED),
+    "fresh": (FRESH_TICKETS, FRESH_EXPECTED),
+}
+print("Model:", MODEL, "| Variant:", VARIANT, "| Dataset:", DATASET)
+tickets, expected_answers = SETS[DATASET]
 
 for ticket, expected in zip(tickets, expected_answers):
     answer = ask_local(PROMPTS[VARIANT].format(ticket=ticket), model=MODEL)
@@ -39,7 +43,7 @@ for ticket, expected in zip(tickets, expected_answers):
         print("   expected:", expected)
         print("   got:     ", parsed)
 
-print(f"correct category: {correct_category}, correct priority: {correct_priority}, out of {len(TICKETS)}")
+print(f"correct category: {correct_category}, correct priority: {correct_priority}, out of {len(tickets)}")
 
 """
 # zip(TICKETS, EXPECTED) walks both lists together, ticket by ticket. Java has no direct equivalent, so you'd loop by index.
@@ -47,5 +51,8 @@ print(f"correct category: {correct_category}, correct priority: {correct_priorit
 # correct_category += category_ok adds True as 1 and False as 0. In Python bool counts as an integer, which
 # Java doesn't allow.
 # ticket[:40] is a slice that prints just the start of the ticket upto 39 index.
+
+# tickets, expected_answers = SETS[DATASET] unpacks the tuple into two variables. A misspelled name raises KeyError
+ instead of silently running the wrong set.
 """
 

@@ -33,3 +33,21 @@ HOLDOUT_EXPECTED = [
     {"category": "feature_request", "priority": "low"},
     {"category": "billing", "priority": "high"},
 ]
+
+FRESH_TICKETS = [
+    "Everytime I try to purchase the subscription from the cart, I am getting \"Time out\" after few minutes.",
+    "After adding the payment details, On clicking \"Next\" I am keep getting the same page, asking me to fill the payment details.",
+    "How many days after purchasing a subscription I can cancel and ask for a refund, If applicable ?",
+    "My subscription shows I have 50 channels that I can watch instead of 80, but the same subscription plan on website shows 80 channels.",
+    "It would be good to add a barcode in the invoice so that users can access and download the Invoice on website by scanning the barcode.",
+    "I want to buy a second subscription for my family, but the website says only one is allowed per customer.",
+]
+
+FRESH_EXPECTED = [
+    {"category": "billing", "priority": "high"},
+    {"category": "billing", "priority": "high"},
+    {"category": "billing", "priority": "medium"},
+    {"category": "billing", "priority": "high"},
+    {"category": "feature_request", "priority": "low"},
+    {"category": "billing", "priority": "high"},
+]
