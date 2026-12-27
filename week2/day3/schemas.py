@@ -9,6 +9,16 @@ class TicketResult(BaseModel):
     summary: str = Field(min_length=1, max_length=200)
 #"unclear" gives the model a valid way to say it can't classify, instead of forcing a guess.
 
+class TicketFields(BaseModel):
+    order_number: str | None = Field(pattern=r"^\d+$")
+    refund_requested: bool
+
+# str | None means a string or nothing. JSON null becomes Python None.
+# pattern=r"^\d+$" allows digits only, so #48213 or unknown is rejected.
+# r"..." is a raw string, so \d needs no double backslash as it would in Java.
+# There's no default, so the key must be present, even if its value is null.
+# refund_requested: bool is a yes/no field.
+
 if __name__ == "__main__":
     raw = '{"category": "billing", "priority": "high", "summary": "Charged twice."}'
     try:
