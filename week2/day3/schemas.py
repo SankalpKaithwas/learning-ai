@@ -4,10 +4,10 @@ from pydantic import BaseModel, Field, ValidationError
 
 
 class TicketResult(BaseModel):
-    category: Literal["billing", "technical", "account", "feature_request"]
+    category: Literal["billing", "technical", "account", "feature_request", "unclear"]
     priority: Literal["low", "medium", "high"]
     summary: str = Field(min_length=1, max_length=200)
-
+#"unclear" gives the model a valid way to say it can't classify, instead of forcing a guess.
 
 if __name__ == "__main__":
     raw = '{"category": "billing", "priority": "high", "summary": "Charged twice."}'
