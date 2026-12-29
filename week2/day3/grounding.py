@@ -2,7 +2,7 @@ import re
 
 
 def is_grounded(order_number: str | None, ticket: str) -> bool:
-    if order_number is None:
+    if order_number is None:    # no number claimed, so nothing to check
         return True
     return re.search(rf"(?<!\d){order_number}(?!\d)", ticket) is not None
 
