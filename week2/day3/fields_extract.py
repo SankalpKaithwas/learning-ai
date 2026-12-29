@@ -2,6 +2,7 @@ import httpx
 
 from retry import extract_with_retry
 from schemas import TicketFields
+from grounding import is_grounded
 
 PROMPT = """Extract fields from the ticket. Reply as JSON.
 order_number: digits only, or null if the ticket has none.
@@ -36,12 +37,20 @@ def ask_ollama(prompt: str) -> str:
 if __name__ == "__main__":
     for ticket in TICKETS:
         try:
-            print(ticket, "->", extract_with_retry(PROMPT.format(ticket=ticket), ask_ollama, TicketFields))
+            result = extract_with_retry(PROMPT.format(ticket=ticket), ask_ollama, TicketFields)
         except (RuntimeError, httpx.HTTPError) as e:
             print(ticket, "-> failed:", e)
-
+        else:
+            if is_grounded(result.order_number, ticket):
+                print(ticket, "->", result)
+            else:
+                print(ticket, "-> manual review, number not in ticket:", result.order_number)
 
 # PROMPT states what each field means, which the schema alone doesn't.
 # ask_ollama sends the TicketFields schema as format.
 # for handles each ticket separately.
 # except (A, B) catches both failures, like Java's multi-catch, and the loop continues.
+# try now holds only the call that can fail.
+# else runs when that call succeeded.
+# if is_grounded(...) compares the model's number with the original ticket.
+# The inner else stops an invented number from being used.
