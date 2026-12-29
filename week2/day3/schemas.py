@@ -1,6 +1,6 @@
 from typing import Literal
 
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, Field, ValidationError, field_validator
 
 
 class TicketResult(BaseModel):
@@ -38,3 +38,25 @@ if __name__ == "__main__":
 # model_validate_json parses and validates in one call, like Jackson plus @Valid.
 # print(result.priority) shows that you get a typed object, so no dictionary lookup is needed.
 # except ValidationError is your catch block. The error text is what we'll later send back on retry.
+
+class TicketSummary(BaseModel):
+    problem: str = Field(min_length=1)
+    customer_request: str = Field(min_length=1)
+
+    @field_validator("problem", "customer_request")
+    @classmethod
+    def at_most_15_words(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("must not be blank")
+        if len(value.split()) > 15:
+            raise ValueError("use at most 15 words")
+        return value
+
+# The two fields (problem and customer_request) are your fixed format, and min_length=1 rejects empty strings.
+# @field_validator(...) runs your check on both fields, like a custom Bean Validation constraint.
+# @field_validator("problem", "customer_request") Tells Pydantic: "Before accepting this object, run
+# the method below on both problem and customer_request.
+# @classmethod means the method receives the class (cls) rather than an object.
+# value.split() breaks the text on whitespace, so len counts words.
+# raise ValueError(...) becomes a ValidationError. Your retry loop would send that message to the model.
+# return value keeps the accepted text.
