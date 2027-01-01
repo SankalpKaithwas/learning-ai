@@ -1,4 +1,5 @@
 import httpx
+from dispatch import run_tool
 
 ORDER_STATUS = {
     "type": "function",
@@ -28,10 +29,14 @@ response = httpx.post(
 )
 response.raise_for_status()
 reply = response.json()["message"]
-
+print("raw reply:", reply)
 if reply.get("tool_calls"):
     for call in reply["tool_calls"]:
-        print("tool:", call["function"]["name"], "| args:", call["function"]["arguments"])
+        name = call["function"]["name"]
+        arguments = call["function"]["arguments"]
+        print("tool:", name, "| args:", arguments)
+        result = run_tool(name, arguments, MESSAGE)
+        print("result:", result)
 else:
     print("text:", reply["content"])
 
@@ -50,5 +55,9 @@ else:
 # ORDER_STATUS (description) → model
 # model → "please call get_order_status with 48213"   ← just data
 # your code → prints it, and stops there
-# The name in ORDER_STATUS only matches your function because you wrote it that way, and TOOLS in dispatch.py is
-# what connects the two.
+
+# The import brings in your dispatcher, which imports tools.py.
+# name and arguments are what the model asked for.
+# run_tool checks the allow-list, arguments and grounding, then calls the function.
+# MESSAGE is passed for the grounding check.
+# result is what your code produced. The model hasn't seen it yet.
