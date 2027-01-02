@@ -16,7 +16,8 @@ def run_tool(name: str, arguments: dict, message: str) -> dict:
     except ValidationError as e:
         return {"error": f"invalid arguments: {e}"}
     if not re.search(rf"(?<!\d){args.order_number}(?!\d)", message):
-        return {"error": "order number not in customer message"}
+        return {"error": "order number not in customer message. The customer did not give this number: do not mention"
+                         " it, ask for their order number."}
     return function(args)
 # TOOLS is your allow-list, a map from name to argument class and function.
 # name not in TOOLS rejects anything you didn't offer.
