@@ -1,4 +1,4 @@
-import httpx
+import httpx, json
 from dispatch import run_tool
 
 ORDER_STATUS = {
@@ -16,27 +16,41 @@ ORDER_STATUS = {
 
 MESSAGE = "Where is order 48213?"
 
-response = httpx.post(
-    "http://localhost:11434/api/chat",
-    json={
-        "model": "qwen3.5:2b",
-        "messages": [{"role": "user", "content": MESSAGE}],
-        "tools": [ORDER_STATUS],
-        "stream": False,
-        "think": False,
-    },
-    timeout=120,
-)
-response.raise_for_status()
-reply = response.json()["message"]
-print("raw reply:", reply)
+
+def chat(messages):
+    response = httpx.post(
+        "http://localhost:11434/api/chat",
+        json={
+            "model": "qwen3.5:2b",
+            "messages": messages,
+            "tools": [ORDER_STATUS],
+            "stream": False,
+            "think": False,
+        },
+        timeout=120,
+    )
+    response.raise_for_status()
+    return response.json()["message"]
+
+messages = [{"role": "user", "content": MESSAGE}]
+
+reply= chat(messages)
+print("reply: ", reply)
+
 if reply.get("tool_calls"):
+    messages.append(reply)
     for call in reply["tool_calls"]:
         name = call["function"]["name"]
         arguments = call["function"]["arguments"]
-        print("tool:", name, "| args:", arguments)
         result = run_tool(name, arguments, MESSAGE)
         print("result:", result)
+        messages.append({"role": "tool", "tool_name": name, "content": json.dumps(result)})
+
+    final = chat(messages)
+    if final.get("tool_calls"):
+        print("model asked for another tool, stopping")
+    else:
+        print("answer:", final["content"])
 else:
     print("text:", reply["content"])
 
@@ -61,3 +75,11 @@ else:
 # run_tool checks the allow-list, arguments and grounding, then calls the function.
 # MESSAGE is passed for the grounding check.
 # result is what your code produced. The model hasn't seen it yet.
+
+# chat wraps the HTTP call because we now make it twice.
+# messages is the conversation so far. The model has no memory, so we send all of it.
+# messages.append(reply) records what the model asked for.
+# run_tool checks and runs the request.
+# The "role": "tool" message carries the result back, and "json.dumps turns the dict into text"
+# final = chat(messages) lets the model write the answer.
+# The inner if limits this to one round of tools.
